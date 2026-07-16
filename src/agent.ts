@@ -7,7 +7,7 @@ import {
 import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { tools } from "./tools";
 
-interface Env {
+interface Env extends Cloudflare.Env {
   GOOGLE_GENERATIVE_AI_API_KEY: string;
 }
 
@@ -32,7 +32,7 @@ export class DesignAgent extends AIChatAgent<Env> {
     const google = createGoogleGenerativeAI({ apiKey: this.env.GOOGLE_GENERATIVE_AI_API_KEY });
 
     const result = streamText({
-      model: google("gemini-2.0-flash"),
+      model: google("gemini-flash-lite-latest"),
       system: SYSTEM_PROMPT,
       messages: await convertToModelMessages(this.messages),
       tools,
