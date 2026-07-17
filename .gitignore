@@ -1,6 +1,7 @@
 node_modules
 dist
 .dev.vars
+evals/results
 .wrangler
 *.log
 openspec
